@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy 21st Birthday My Baby ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 🔒 ENVELOPE OVERLAY -->
+<div id="envelopeOverlay">
+  <div class="envelope">
+    <div class="envelope-top"></div>
+    <div class="envelope-body"></div>
+  </div>
+
+  <h2>A Surprise is Waiting 💌</h2>
+  <p id="countdown"></p>
+</div>
+
+<!-- 🌸 MAIN SITE (UNCHANGED) -->
+<div id="mainContent">
+
+<!-- FLOATING HEARTS -->
+<div class="hearts"></div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+<button class="play-btn" onclick="playMusic()">▶ Play Music</button>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Happy 21st Birthday<br>My Baby 👑</h1>
+  <p>You are my calm, my happiness, my safe place.</p>
+</section>
+
+<!-- CAKE -->
+<section class="cake-section">
+  <div class="cake">
+    <div class="cherries">🍒 🍒 🍒 🍒 🍒</div>
+    <div class="layer top"></div>
+    <div class="cream"></div>
+    <div class="layer mid"></div>
+    <div class="cream"></div>
+    <div class="layer bottom"></div>
+
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+      <div class="candle-body">21</div>
+    </div>
+  </div>
+
+  <p class="cake-text">Your favorite Black Forest cake 🖤🍒</p>
+  <button class="blow-btn" onclick="blowCandle()">💨 Blow the candle</button>
+</section>
+
+<!-- MESSAGE BLOCK 1 -->
+<section class="glass">
+<p>
+<strong>Hi baby, happy birthday 🤍</strong><br><br>
+
+You truly are the best thing that ever happened to me.  
+I’m so grateful that you were born, because without you,  
+my life would feel incomplete and lost.<br><br>
+
+You didn’t just come into my life,  
+you became my calm, my happiness, my safe place.  
+You turned ordinary days into something I look forward to,  
+and chaos into peace.
+</p>
+</section>
+
+<!-- MESSAGE BLOCK 2 -->
+<section class="glass">
+<p>
+You are my world, baby.  
+My only world — a little universe where it’s just you and me,  
+where everything feels lighter, warmer, and real.<br><br>
+
+Loving you feels natural, effortless, and right.  
+And today, I celebrate <strong>you</strong> —  
+the girl who makes my life make sense.<br><br>
+
+<strong>Happy 21st birthday, my baby, my queen 👑❤️</strong><br>
+Always yours.
+</p>
+</section>
+
+<!-- BEST OF HER -->
+<section class="section">
+  <h2>Best of My Baby ✨</h2>
+  <div class="gallery">
+    <img src="photos/her1.jpg">
+    <img src="photos/her2.jpg">
+    <img src="photos/her3.jpg">
+  </div>
+</section>
+
+<!-- HEART IMAGE -->
+<section class="heart">
+  <img src="photos/heart.jpg">
+  <p>My favorite promise — us, always 🤍</p>
+</section>
+
+<!-- 🎁 GIFT -->
+<section class="gift-section">
+  <h2>A Little Surprise 🎁</h2>
+
+  <div class="gift-box" onclick="openGift()">
+    <div class="gift-lid"></div>
+    <div class="gift-box-inner">
+      <div class="ribbon-v"></div>
+      <div class="ribbon-h"></div>
+    </div>
+  </div>
+
+  <p class="open-text">Open</p>
+
+  <div class="gift-content" id="giftContent">
+    <img src="photos/me.jpg">
+    <p>Wait for tomorrow morning darling,<br>there is more !!! ❤️</p>
+  </div>
+</section>
+
+<!-- OUR MOMENTS -->
+<section class="section">
+  <h2>Our Moments 🤍</h2>
+  <div class="gallery">
+    <img src="photos/us1.jpg">
+    <img src="photos/us2.jpg">
+    <img src="photos/us3.jpg">
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <h2>Forever yours,</h2>
+  <h3>— Darshan ❤️</h3>
+</section>
+
+<canvas id="confetti"></canvas>
+</div>
+
+<!-- 🔧 SCRIPTS -->
+<script>
+function playMusic() {
+  document.getElementById("bgMusic").play();
+}
+
+function openGift() {
+  document.querySelector(".gift-box").classList.add("opened");
+  document.getElementById("giftContent").style.display = "block";
+}
+
+/* 🎉 CONFETTI */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let confetti = [], running = false;
+
+function startConfetti() {
+  if (running) return;
+  running = true;
+  for (let i = 0; i < 220; i++) {
+    confetti.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      r: Math.random()*5+2,
+      d: Math.random()*3+1,
+      c:`hsl(${Math.random()*360},100%,70%)`
+    });
+  }
+  animateConfetti();
+}
+
+function animateConfetti() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confetti.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.c;
+    ctx.fill();
+    p.y+=p.d;
+    if(p.y>canvas.height){p.y=-10;p.x=Math.random()*canvas.width;}
+  });
+  requestAnimationFrame(animateConfetti);
+}
+
+function blowCandle() {
+  document.getElementById("flame").style.display="none";
+  startConfetti();
+}
+
+/* ⏳ COUNTDOWN + ENVELOPE */
+const target = new Date("2026-01-23T00:00:00+05:30").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = target - now;
+
+  if (diff <= 0) {
+    document.getElementById("envelopeOverlay").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    return;
+  }
+
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m = Math.floor((diff%(1000*60*60))/(1000*60));
+  const s = Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("countdown").innerText =
+    `${d}d ${h}h ${m}m ${s}s`;
+},1000);
+
+document.getElementById("mainContent").style.display="none";
+</script>
+
+</body>
+</html>
